@@ -374,9 +374,8 @@ export const ProductFormModal: React.FC<ProductFormModalProps> = ({
               <div className="relative flex items-center">
                 <span className="absolute left-3 text-xs font-bold text-[#8e8f8f]">R$</span>
                 <input
-                  type="number"
-                  step="0.50"
-                  min="0"
+                  type="text"
+                  inputMode="decimal"
                   required
                   value={price}
                   onChange={e => {
@@ -384,7 +383,7 @@ export const ProductFormModal: React.FC<ProductFormModalProps> = ({
                     if (category === 'pizzas') setPizzaGPrice(e.target.value);
                     if (category === 'sucos') setJuice500Price(e.target.value);
                   }}
-                  placeholder="Ex: 38.00"
+                  placeholder="Ex: 38.99"
                   className="w-full bg-[#1c1b1b] border border-[#353535] rounded-xl pl-9 pr-3 py-2.5 text-white focus:outline-none focus:border-[#ff5722] font-semibold"
                 />
               </div>
@@ -398,12 +397,11 @@ export const ProductFormModal: React.FC<ProductFormModalProps> = ({
               <div className="relative flex items-center">
                 <span className="absolute left-3 text-xs font-bold text-emerald-500/70">R$</span>
                 <input
-                  type="number"
-                  step="0.10"
-                  min="0"
+                  type="text"
+                  inputMode="decimal"
                   value={costPrice}
                   onChange={e => setCostPrice(e.target.value)}
-                  placeholder="Ex: 12.50"
+                  placeholder="Ex: 12.99"
                   className="w-full bg-[#1c1b1b] border border-[#353535] rounded-xl pl-9 pr-3 py-2.5 text-white focus:outline-none focus:border-emerald-500 font-semibold"
                 />
               </div>
@@ -454,13 +452,12 @@ export const ProductFormModal: React.FC<ProductFormModalProps> = ({
                   <div className="relative flex items-center w-20 sm:w-24">
                     <span className="absolute left-2 text-[11px] font-bold text-[#8e8f8f]">R$</span>
                     <input
-                      type="number"
-                      step="0.50"
-                      min="0"
+                      type="text"
+                      inputMode="decimal"
                       required
                       value={pizzaPPrice}
                       onChange={e => setPizzaPPrice(e.target.value)}
-                      placeholder="37.90"
+                      placeholder="37,99"
                       className="w-full bg-[#101010] border border-[#353535] rounded pl-6 pr-1.5 py-1 text-white font-bold text-xs text-right focus:outline-none focus:border-[#ff5722]"
                     />
                   </div>
@@ -472,13 +469,12 @@ export const ProductFormModal: React.FC<ProductFormModalProps> = ({
                   <div className="relative flex items-center w-20 sm:w-24">
                     <span className="absolute left-2 text-[11px] font-bold text-[#8e8f8f]">R$</span>
                     <input
-                      type="number"
-                      step="0.50"
-                      min="0"
+                      type="text"
+                      inputMode="decimal"
                       required
                       value={pizzaMPrice}
                       onChange={e => setPizzaMPrice(e.target.value)}
-                      placeholder="43.90"
+                      placeholder="43,99"
                       className="w-full bg-[#101010] border border-[#353535] rounded pl-6 pr-1.5 py-1 text-white font-bold text-xs text-right focus:outline-none focus:border-[#ff5722]"
                     />
                   </div>
@@ -493,16 +489,15 @@ export const ProductFormModal: React.FC<ProductFormModalProps> = ({
                   <div className="relative flex items-center w-20 sm:w-24">
                     <span className="absolute left-2 text-[11px] font-bold text-[#ff8a65]">R$</span>
                     <input
-                      type="number"
-                      step="0.50"
-                      min="0"
+                      type="text"
+                      inputMode="decimal"
                       required
                       value={pizzaGPrice}
                       onChange={e => {
                         setPizzaGPrice(e.target.value);
                         setPrice(e.target.value);
                       }}
-                      placeholder="49.90"
+                      placeholder="49,99"
                       className="w-full bg-[#101010] border border-[#ff5722]/60 rounded pl-6 pr-1.5 py-1 text-white font-bold text-xs text-right focus:outline-none focus:border-[#ff5722]"
                     />
                   </div>
@@ -514,13 +509,12 @@ export const ProductFormModal: React.FC<ProductFormModalProps> = ({
                   <div className="relative flex items-center w-20 sm:w-24">
                     <span className="absolute left-2 text-[11px] font-bold text-[#8e8f8f]">R$</span>
                     <input
-                      type="number"
-                      step="0.50"
-                      min="0"
+                      type="text"
+                      inputMode="decimal"
                       required
                       value={pizzaFamPrice}
                       onChange={e => setPizzaFamPrice(e.target.value)}
-                      placeholder="65.90"
+                      placeholder="65,99"
                       className="w-full bg-[#101010] border border-[#353535] rounded pl-6 pr-1.5 py-1 text-white font-bold text-xs text-right focus:outline-none focus:border-[#ff5722]"
                     />
                   </div>
@@ -544,13 +538,12 @@ export const ProductFormModal: React.FC<ProductFormModalProps> = ({
                   <div className="relative flex items-center w-20 sm:w-24">
                     <span className="absolute left-2 text-[11px] font-bold text-[#8e8f8f]">R$</span>
                     <input
-                      type="number"
-                      step="0.10"
-                      min="0"
+                      type="text"
+                      inputMode="decimal"
                       required
                       value={juice300Price}
                       onChange={e => setJuice300Price(e.target.value)}
-                      placeholder="8.90"
+                      placeholder="8,99"
                       className="w-full bg-[#141414] border border-[#353535] rounded pl-6 pr-1.5 py-1 text-white font-bold text-xs text-right focus:outline-none focus:border-[#ff9800]"
                     />
                   </div>
@@ -564,16 +557,15 @@ export const ProductFormModal: React.FC<ProductFormModalProps> = ({
                   <div className="relative flex items-center w-20 sm:w-24">
                     <span className="absolute left-2 text-[11px] font-bold text-[#ff9800]">R$</span>
                     <input
-                      type="number"
-                      step="0.10"
-                      min="0"
+                      type="text"
+                      inputMode="decimal"
                       required
                       value={juice500Price}
                       onChange={e => {
                         setJuice500Price(e.target.value);
                         setPrice(e.target.value);
                       }}
-                      placeholder="11.90"
+                      placeholder="11,99"
                       className="w-full bg-[#141414] border border-[#ff9800]/60 rounded pl-6 pr-1.5 py-1 text-white font-bold text-xs text-right focus:outline-none focus:border-[#ff9800]"
                     />
                   </div>
@@ -584,13 +576,12 @@ export const ProductFormModal: React.FC<ProductFormModalProps> = ({
                   <div className="relative flex items-center w-20 sm:w-24">
                     <span className="absolute left-2 text-[11px] font-bold text-[#8e8f8f]">R$</span>
                     <input
-                      type="number"
-                      step="0.10"
-                      min="0"
+                      type="text"
+                      inputMode="decimal"
                       required
                       value={juice1LPrice}
                       onChange={e => setJuice1LPrice(e.target.value)}
-                      placeholder="19.90"
+                      placeholder="19,99"
                       className="w-full bg-[#141414] border border-[#353535] rounded pl-6 pr-1.5 py-1 text-white font-bold text-xs text-right focus:outline-none focus:border-[#ff9800]"
                     />
                   </div>
