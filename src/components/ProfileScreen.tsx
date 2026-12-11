@@ -333,48 +333,48 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-            {((storeSettings?.coupons && storeSettings.coupons.length > 0
-              ? storeSettings.coupons.filter(c => c.active)
-              : [
-                  { id: '1', code: 'CRIAS10', discountType: 'percentage', discountValue: 10, description: '10% de desconto em todo o pedido', active: true, minOrderValue: 30 },
-                  { id: '2', code: 'FOGO20', discountType: 'percentage', discountValue: 20, description: '20% OFF exclusivo primeiro pedido', active: true, minOrderValue: 45 },
-                ] as Coupon[]
-            )).map(coupon => {
-              const label =
-                coupon.discountType === 'percentage'
-                  ? `${coupon.discountValue}% OFF`
-                  : coupon.discountType === 'fixed'
-                  ? `R$ ${coupon.discountValue.toFixed(2)} OFF`
-                  : 'Frete Grátis';
+            {((storeSettings?.coupons || []).filter(c => c.active)).length === 0 ? (
+              <div className="col-span-full py-6 text-center text-[#8e8f8f] text-xs">
+                Nenhum cupom de desconto disponível no momento.
+              </div>
+            ) : (
+              (storeSettings?.coupons || []).filter(c => c.active).map(coupon => {
+                const label =
+                  coupon.discountType === 'percentage'
+                    ? `${coupon.discountValue}% OFF`
+                    : coupon.discountType === 'fixed'
+                    ? `R$ ${coupon.discountValue.toFixed(2)} OFF`
+                    : 'Frete Grátis';
 
-              return (
-                <div
-                  key={coupon.id || coupon.code}
-                  className="bg-[#181818] p-3 rounded-xl border border-dashed border-[#ff5722]/50 flex items-center justify-between gap-2"
-                >
-                  <div className="min-w-0 flex-1">
-                    <div className="flex items-center gap-1.5 flex-wrap">
-                      <span className="font-mono font-black text-xs text-[#ff5722]">{coupon.code}</span>
-                      <span className="text-[9px] bg-[#ff5722]/20 text-[#ff8a65] px-1.5 py-0.2 rounded font-bold">
-                        {label}
+                return (
+                  <div
+                    key={coupon.id || coupon.code}
+                    className="bg-[#181818] p-3 rounded-xl border border-dashed border-[#ff5722]/50 flex items-center justify-between gap-2"
+                  >
+                    <div className="min-w-0 flex-1">
+                      <div className="flex items-center gap-1.5 flex-wrap">
+                        <span className="font-mono font-black text-xs text-[#ff5722]">{coupon.code}</span>
+                        <span className="text-[9px] bg-[#ff5722]/20 text-[#ff8a65] px-1.5 py-0.2 rounded font-bold">
+                          {label}
+                        </span>
+                      </div>
+                      <span className="text-[10px] text-[#8e8f8f] block mt-0.5 truncate">
+                        {coupon.description || (coupon.minOrderValue ? `Mínimo R$ ${coupon.minOrderValue.toFixed(2)}` : 'Válido em todo cardápio')}
                       </span>
                     </div>
-                    <span className="text-[10px] text-[#8e8f8f] block mt-0.5 truncate">
-                      {coupon.description || (coupon.minOrderValue ? `Mínimo R$ ${coupon.minOrderValue.toFixed(2)}` : 'Válido em todo cardápio')}
-                    </span>
-                  </div>
 
-                  <button
-                    type="button"
-                    onClick={() => handleCopyCoupon(coupon.code)}
-                    className="bg-[#252525] hover:bg-[#333] text-white px-2.5 py-1.5 rounded-lg text-[10px] font-bold flex items-center gap-1 transition-colors shrink-0"
-                  >
-                    {copiedCoupon === coupon.code ? <Check className="w-3 h-3 text-emerald-400" /> : <Copy className="w-3 h-3" />}
-                    <span>{copiedCoupon === coupon.code ? 'Copiado' : 'Copiar'}</span>
-                  </button>
-                </div>
-              );
-            })}
+                    <button
+                      type="button"
+                      onClick={() => handleCopyCoupon(coupon.code)}
+                      className="bg-[#252525] hover:bg-[#333] text-white px-2.5 py-1.5 rounded-lg text-[10px] font-bold flex items-center gap-1 transition-colors shrink-0"
+                    >
+                      {copiedCoupon === coupon.code ? <Check className="w-3 h-3 text-emerald-400" /> : <Copy className="w-3 h-3" />}
+                      <span>{copiedCoupon === coupon.code ? 'Copiado' : 'Copiar'}</span>
+                    </button>
+                  </div>
+                );
+              })
+            )}
           </div>
         </section>
 
