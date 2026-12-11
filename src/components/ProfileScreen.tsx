@@ -323,22 +323,18 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
         </section>
 
         {/* Section 2: Cupons de Desconto Disponíveis */}
-        <section className="bg-[#20201f] rounded-lg p-4 border border-[#353535] space-y-3 shadow-md">
-          <div className="flex items-center justify-between pb-2 border-b border-[#353535]">
-            <h3 className="font-bold text-sm text-white flex items-center gap-2">
-              <Sparkles className="w-4 h-4 text-amber-400" />
-              <span>Meus Cupons de Desconto</span>
-            </h3>
-            <span className="text-[10px] text-[#8e8f8f]">Disponíveis para usar</span>
-          </div>
+        {((storeSettings?.coupons || []).filter(c => c.active)).length > 0 && (
+          <section className="bg-[#20201f] rounded-lg p-4 border border-[#353535] space-y-3 shadow-md">
+            <div className="flex items-center justify-between pb-2 border-b border-[#353535]">
+              <h3 className="font-bold text-sm text-white flex items-center gap-2">
+                <Sparkles className="w-4 h-4 text-amber-400" />
+                <span>Meus Cupons de Desconto</span>
+              </h3>
+              <span className="text-[10px] text-[#8e8f8f]">Disponíveis para usar</span>
+            </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-            {((storeSettings?.coupons || []).filter(c => c.active)).length === 0 ? (
-              <div className="col-span-full py-6 text-center text-[#8e8f8f] text-xs">
-                Nenhum cupom de desconto disponível no momento.
-              </div>
-            ) : (
-              (storeSettings?.coupons || []).filter(c => c.active).map(coupon => {
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              {(storeSettings?.coupons || []).filter(c => c.active).map(coupon => {
                 const label =
                   coupon.discountType === 'percentage'
                     ? `${coupon.discountValue}% OFF`
@@ -373,46 +369,12 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
                     </button>
                   </div>
                 );
-              })
-            )}
-          </div>
-        </section>
-
-        {/* Section: Recorrência de Compras Mensais (Últimos 6 Meses) */}
-        <section className="bg-[#20201f] rounded-lg p-4 border border-[#353535] space-y-3 shadow-md">
-          <div className="flex items-center justify-between pb-2 border-b border-[#353535]">
-            <h3 className="font-bold text-sm text-white flex items-center gap-2">
-              <TrendingUp className="w-4 h-4 text-[#ff5722]" />
-              <span>Sua Recorrência (Últimos 6 Meses)</span>
-            </h3>
-            <span className="text-[10px] text-[#ff8a65] font-bold bg-[#ff5722]/15 px-2 py-0.5 rounded">
-              Histórico Mensal
-            </span>
-          </div>
-
-          <div className="bg-[#181818] p-3 rounded-xl border border-[#353535]">
-            <div className="h-48 w-full">
-              <ResponsiveContainer width="100%" height="100%">
-                <BarChart data={monthlyHistoryData} margin={{ top: 10, right: 10, left: -20, bottom: 0 }}>
-                  <CartesianGrid strokeDasharray="3 3" stroke="#2a2a2a" vertical={false} />
-                  <XAxis dataKey="month" stroke="#8e8f8f" fontSize={11} tickLine={false} />
-                  <YAxis stroke="#8e8f8f" fontSize={11} allowDecimals={false} tickLine={false} />
-                  <Tooltip
-                    contentStyle={{ backgroundColor: '#20201f', borderColor: '#353535', borderRadius: '8px', color: '#fff', fontSize: '12px' }}
-                    formatter={(value: any, name: any) => [
-                      name === 'orders' ? `${value} pedido(s)` : `R$ ${Number(value).toFixed(2).replace('.', ',')}`,
-                      name === 'orders' ? 'Pedidos' : 'Total Gasto'
-                    ]}
-                  />
-                  <Bar dataKey="orders" fill="#ff5722" radius={[4, 4, 0, 0]} name="orders" />
-                </BarChart>
-              </ResponsiveContainer>
+              })}
             </div>
-            <p className="text-[10px] text-[#8e8f8f] text-center mt-2">
-              Quantidade de pedidos realizados por mês na hamburgueria.
-            </p>
-          </div>
-        </section>
+          </section>
+        )}
+
+
 
         {/* Section 3: Histórico de Pedidos Anteriores */}
         <section className="bg-[#20201f] rounded-lg p-4 border border-[#353535] space-y-3 shadow-md">
