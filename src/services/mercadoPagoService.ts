@@ -164,6 +164,24 @@ export const mercadoPagoApi = {
     return await res.json();
   },
 
+  // Process automatic Pix refund
+  async refundPayment(paymentId: string | number, customAccessToken?: string): Promise<{ success: boolean; error?: string }> {
+    try {
+      const res = await fetch(`/api/mercadopago/refund/${paymentId}`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ customAccessToken }),
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        throw new Error(data.error || 'Erro ao processar reembolso');
+      }
+      return data;
+    } catch (err: any) {
+      throw new Error(err.message || 'Falha ao estornar pagamento');
+    }
+  },
+
   // Create Checkout Pro Preference
   async createPreference(params: {
     items: Array<{ title: string; quantity: number; unit_price: number }>;

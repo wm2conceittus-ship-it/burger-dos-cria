@@ -11198,16 +11198,25 @@ export const KitchenManagerScreen: React.FC<KitchenManagerScreenProps> = ({
               >
                 Cancelar
               </button>
-              <button type="button" onClick={() => {
-                  onRejectOrder(rejectOrderTarget.id, rejectReasonInput.trim() || 'Cancelado pelo gestor');
+              <button type="button" onClick={async () => {
+                  const target = rejectOrderTarget;
+                  if (target.mercadoPagoPaymentId && target.paymentMethod.toLowerCase().includes('pix')) {
+                    try {
+                      await mercadoPagoApi.refundPayment(target.mercadoPagoPaymentId, storeSettings.mercadoPago?.accessToken);
+                      setKdsToast(`Reembolso Pix #${target.mercadoPagoPaymentId} realizado com sucesso! 💸`);
+                    } catch (err: any) {
+                      console.error(err);
+                      alert(`Aviso: Pedido cancelado, mas houve falha no estorno automático: ${err.message}`);
+                    }
+                  }
+                  onRejectOrder(target.id, rejectReasonInput.trim() || 'Cancelado pelo gestor');
                   setRejectOrderTarget(null);
                   setRejectReasonInput('Produto em falta / Indisponível');
-                  setKdsToast(`Pedido #${rejectOrderTarget.orderNumber} cancelado.`);
-                  setTimeout(() => setKdsToast(null), 3000);
+                  setTimeout(() => setKdsToast(null), 4000);
                 }}
                 className="px-4 py-2 rounded-xl text-xs font-bold font-['Montserrat'] text-white bg-red-600 hover:bg-red-700 active:scale-95 transition-all shadow-md"
               >
-                Confirmar Recusa com Motivo
+                Confirmar com Reembolso Pix
               </button>
             </div>
           </div>

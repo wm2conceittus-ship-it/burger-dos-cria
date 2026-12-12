@@ -385,16 +385,41 @@ app.get('/api/mercadopago/payments/recent', async (req: Request, res: Response) 
   }
 });
 
-// 5c. POST /api/mercadopago/simulate-approval/:id (Test/Sandbox approval simulation)
-app.post('/api/mercadopago/simulate-approval/:id', (req: Request, res: Response) => {
-  const { id } = req.params;
-  const existing = paymentsDb.get(String(id)) || { id };
-  existing.status = 'approved';
-  existing.status_detail = 'accredited';
-  existing.date_approved = new Date().toISOString();
-  paymentsDb.set(String(id), existing);
-  console.log(`[MercadoPago Simulation] Payment #${id} marked as APPROVED!`);
-  return res.json({ success: true, payment: existing });
+// 5d. POST /api/mercadopago/refund/:id (Automatic Pix Refund via Mercado Pago API)
+app.post('/api/mercadopago/refund/:id', async (req: Request, res: Response) => {
+  try {
+    const { id } = req.params;
+    const { customAccessToken } = req.body;
+    const token = getAccessToken(customAccessToken);
+
+    if (token && (token.startsWith('APP_USR-') || token.startsWith('TEST-')) && /^\d+$/.test(id)) {
+      const mpResponse = await fetch(`https://api.mercadopago.com/v1/payments/${id}/refunds`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${token}`,
+        },
+      });
+
+      const refundData: any = await mpResponse.json();
+      if (mpResponse.ok) {
+        console.log(`[MercadoPago Refund] Payment #${id} refunded successfully!`, refundData);
+        return res.json({ success: true, refund: refundData });
+      } else {
+        console.error(`[MercadoPago Refund Error] Payment #${id}:`, refundData);
+        return res.status(400).json({ 
+          success: false, 
+          error: refundData.message || 'Erro ao processar reembolso no Mercado Pago' 
+        });
+      }
+    }
+
+    // Simulation fallback
+    console.log(`[MercadoPago Refund Simulation] Payment #${id} refunded successfully in simulation mode.`);
+    return res.json({ success: true, note: 'Reembolso simulado com sucesso (modo simulador).' });
+  } catch (error: any) {
+    return res.status(500).json({ success: false, error: error.message || 'Erro interno ao realizar reembolso' });
+  }
 });
 
 // 6. POST /api/mercadopago/create-preference (Checkout Pro)
